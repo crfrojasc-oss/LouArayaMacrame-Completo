@@ -1,0 +1,10 @@
+.git
+.vscode
+.env
+.env.*
+!.env.example
+**/target
+**/.classpath
+**/.project
+**/.settings
+**/*.log

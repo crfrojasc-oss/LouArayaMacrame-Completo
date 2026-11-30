@@ -1,0 +1,82 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Debug Eureka",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/eureka",
+      "mainClass": "cl.triskeledu.eureka.LouarayamacramebackendEurekaApplication",
+      "projectName": "cl-triskeledu-eureka",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "type": "java",
+      "name": "Debug ms-usuarios",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/ms-usuarios",
+      "mainClass": "cl.triskeledu.usuarios.LouarayamacramebackendUsuariosApplication",
+      "projectName": "cl-triskeledu-usuarios",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "type": "java",
+      "name": "Debug ms-catalogo",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/ms-catalogo",
+      "mainClass": "cl.triskeledu.catalogo.LouarayamacramebackendCatalogoApplication",
+      "projectName": "cl-triskeledu-catalogo",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "type": "java",
+      "name": "Debug ms-eventos",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/ms-eventos",
+      "mainClass": "cl.triskeledu.eventos.LouarayamacramebackendEventosApplication",
+      "projectName": "cl-triskeledu-eventos",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "type": "java",
+      "name": "Debug ms-solicitudes",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/ms-solicitudes",
+      "mainClass": "cl.triskeledu.solicitudes.LouarayamacramebackendSolicitudesApplication",
+      "projectName": "cl-triskeledu-solicitudes",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "type": "java",
+      "name": "Debug ms-campannas",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/ms-campannas",
+      "mainClass": "cl.triskeledu.campannas.LouarayamacramebackendCampannasApplication",
+      "projectName": "cl-triskeledu-campannas",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "type": "java",
+      "name": "Debug ms-notificaciones",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/ms-notificaciones",
+      "mainClass": "cl.triskeledu.notificaciones.LouarayamacramebackendNotificacionesApplication",
+      "projectName": "cl-triskeledu-notificaciones",
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Debug All Services",
+      "configurations": [
+        "Debug Eureka",
+        "Debug ms-usuarios",
+        "Debug ms-catalogo",
+        "Debug ms-eventos",
+        "Debug ms-solicitudes",
+        "Debug ms-campannas",
+        "Debug ms-notificaciones"
+      ]
+    }
+  ]
+}

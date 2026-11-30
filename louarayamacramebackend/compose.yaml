@@ -1,0 +1,195 @@
+name: louaraya-macrame
+
+x-microservicio-base: &microservicio-base
+  restart: unless-stopped
+  environment: &entorno-base
+    JWT_SECRET: ${JWT_SECRET:?Copia .env.example a .env o ejecuta run-dockers.bat}
+    JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-3600000}
+    EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka:8761/eureka
+    SPRING_KAFKA_ADMIN_ENABLED: "false"
+    SPRING_KAFKA_LISTENER_AUTO_STARTUP: "false"
+    SPRING_DATASOURCE_USERNAME: postgres
+    SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-123}
+  healthcheck:
+    test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:$${SERVER_PORT}/v3/api-docs > /dev/null"]
+    interval: 5s
+    timeout: 5s
+    retries: 20
+    start_period: 30s
+  depends_on: &dependencias-microservicio
+    postgres:
+      condition: service_healthy
+    eureka:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-123}
+      POSTGRES_DB: postgres
+    ports:
+        - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - datos_postgres:/var/lib/postgresql/data
+      - ./init-multi-db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  eureka:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_JAR: eureka/target/cl-triskeledu-eureka-1.0-SNAPSHOT.jar
+        APP_PORT: "8761"
+    image: louaraya/eureka:local
+    restart: unless-stopped
+    ports:
+      - "${EUREKA_PORT:-8761}:8761"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8761/actuator/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  api-gateway:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_JAR: api-gateway/target/api-gateway-0.0.1-SNAPSHOT.jar
+        APP_PORT: "9000"
+    image: louaraya/api-gateway:local
+    environment:
+      EUREKA_URL: http://eureka:8761/eureka
+      SERVER_PORT: "9000"
+    ports:
+      - "${GATEWAY_PORT:-18000}:9000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9000/api/productos > /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    depends_on:
+      eureka:
+        condition: service_healthy
+      ms-usuarios:
+        condition: service_healthy
+      ms-catalogo:
+        condition: service_healthy
+      ms-eventos:
+        condition: service_healthy
+      ms-solicitudes:
+        condition: service_healthy
+      ms-campannas:
+        condition: service_healthy
+      ms-notificaciones:
+        condition: service_healthy
+
+  ms-usuarios:
+    <<: *microservicio-base
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_JAR: ms-usuarios/target/cl-triskeledu-usuarios-0.0.1-SNAPSHOT.jar
+        APP_PORT: "9001"
+    image: louaraya/ms-usuarios:local
+    environment:
+      <<: *entorno-base
+      SERVER_PORT: "9001"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/usuarios_db
+    ports:
+      - "${USUARIOS_PORT:-18001}:9001"
+
+  ms-catalogo:
+    <<: *microservicio-base
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_JAR: ms-catalogo/target/cl-triskeledu-catalogo-0.0.1-SNAPSHOT.jar
+        APP_PORT: "9002"
+    image: louaraya/ms-catalogo:local
+    environment:
+      <<: *entorno-base
+      SERVER_PORT: "9002"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/catalogo_db
+    ports:
+      - "${CATALOGO_PORT:-18002}:9002"
+
+  ms-eventos:
+    <<: *microservicio-base
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_JAR: ms-eventos/target/cl-triskeledu-eventos-0.0.1-SNAPSHOT.jar
+        APP_PORT: "9003"
+    image: louaraya/ms-eventos:local
+    environment:
+      <<: *entorno-base
+      SERVER_PORT: "9003"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/eventos_db
+    ports:
+      - "${EVENTOS_PORT:-18003}:9003"
+
+  ms-solicitudes:
+    <<: *microservicio-base
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_JAR: ms-solicitudes/target/cl-triskeledu-solicitudes-0.0.1-SNAPSHOT.jar
+        APP_PORT: "9004"
+    image: louaraya/ms-solicitudes:local
+    environment:
+      <<: *entorno-base
+      SERVER_PORT: "9004"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/solicitudes_db
+    ports:
+      - "${SOLICITUDES_PORT:-18004}:9004"
+
+  ms-notificaciones:
+    <<: *microservicio-base
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_JAR: ms-notificaciones/target/cl-triskeledu-notificaciones-0.0.1-SNAPSHOT.jar
+        APP_PORT: "9006"
+    image: louaraya/ms-notificaciones:local
+    environment:
+      <<: *entorno-base
+      SERVER_PORT: "9006"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/notificaciones_db
+    ports:
+      - "${NOTIFICACIONES_PORT:-18006}:9006"
+
+  ms-campannas:
+    <<: *microservicio-base
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_JAR: ms-campannas/target/cl-triskeledu-campannas-0.0.1-SNAPSHOT.jar
+        APP_PORT: "9005"
+    image: louaraya/ms-campannas:local
+    environment:
+      <<: *entorno-base
+      SERVER_PORT: "9005"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/campannas_db
+    ports:
+      - "${CAMPANNAS_PORT:-18005}:9005"
+
+volumes:
+  datos_postgres:

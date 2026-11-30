@@ -1,0 +1,24 @@
+spring:
+  kafka:
+    admin:
+      enabled: false
+    listener:
+      auto-startup: false
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:solicitudes_test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database: h2
+    database-platform: org.hibernate.dialect.H2Dialect
+
+eureka:
+  client:
+    enabled: false
+
+jwt:
+  secret: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+  expiration-ms: 3600000

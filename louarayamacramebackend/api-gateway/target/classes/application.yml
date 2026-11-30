@@ -1,0 +1,109 @@
+server:
+  port: ${SERVER_PORT:9000}
+  error:
+    include-stacktrace: never
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: usuarios
+              uri: lb://ms-usuarios
+              predicates:
+                - Path=/api/usuarios/**
+            - id: catalogo
+              uri: lb://ms-catalogo
+              predicates:
+                - Path=/api/productos/**
+            - id: imagenes-productos
+              uri: lb://ms-catalogo
+              predicates:
+                - Path=/images/productos/**
+            - id: eventos
+              uri: lb://ms-eventos
+              predicates:
+                - Path=/api/eventos/**
+            - id: solicitudes
+              uri: lb://ms-solicitudes
+              predicates:
+                - Path=/api/solicitudes/**
+            - id: notificaciones
+              uri: lb://ms-notificaciones
+              predicates:
+                - Path=/api/notificaciones/**
+            - id: campannas
+              uri: lb://ms-campannas
+              predicates:
+                - Path=/api/campannas/**
+            - id: colecciones
+              uri: lb://ms-campannas
+              predicates:
+                - Path=/api/colecciones
+            - id: docs-usuarios
+              uri: lb://ms-usuarios
+              predicates:
+                - Path=/docs/usuarios
+              filters:
+                - SetPath=/v3/api-docs
+            - id: docs-catalogo
+              uri: lb://ms-catalogo
+              predicates:
+                - Path=/docs/catalogo
+              filters:
+                - SetPath=/v3/api-docs
+            - id: docs-eventos
+              uri: lb://ms-eventos
+              predicates:
+                - Path=/docs/eventos
+              filters:
+                - SetPath=/v3/api-docs
+            - id: docs-solicitudes
+              uri: lb://ms-solicitudes
+              predicates:
+                - Path=/docs/solicitudes
+              filters:
+                - SetPath=/v3/api-docs
+            - id: docs-notificaciones
+              uri: lb://ms-notificaciones
+              predicates:
+                - Path=/docs/notificaciones
+              filters:
+                - SetPath=/v3/api-docs
+            - id: docs-campannas
+              uri: lb://ms-campannas
+              predicates:
+                - Path=/docs/campannas
+              filters:
+                - SetPath=/v3/api-docs
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+    instance-id: "${spring.application.name}:${random.value}"
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    disable-swagger-default-url: true
+    urls:
+      - name: Usuarios
+        url: /docs/usuarios
+      - name: Catalogo
+        url: /docs/catalogo
+      - name: Eventos
+        url: /docs/eventos
+      - name: Solicitudes
+        url: /docs/solicitudes
+      - name: Notificaciones
+        url: /docs/notificaciones
+      - name: Campannas
+        url: /docs/campannas
