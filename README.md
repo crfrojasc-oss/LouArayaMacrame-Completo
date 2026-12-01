@@ -117,11 +117,14 @@ Detalles y comandos adicionales están en [louarayamacramebackend/README.md](lou
 
 ## Ejecución de la aplicación Android
 
-1. Abre Android Studio.
-2. Selecciona **Open** y abre la carpeta `LouArayaMacrame`.
-3. Espera a que Gradle sincronice las dependencias.
-4. Inicia el backend y abre un emulador.
-5. Ejecuta la app con `Run 'app'`.
+1. Abre Android Studio, Dockers y VsCode.
+2. Selecciona **Open** en Android Studio y abre la carpeta `LouArayaMacrame`.
+3. Selecciona **Open** en VsCode y abre la carpeta 'louarayamacramebackend'
+4. Lanza el Launch.bat en VsCode y ejecuta la opcion 4 y espera a que se descarguen las dependencias.
+5. Vuelve a lanzar Launch.bat y ejecuta la opcion 3 y espera a que se compilen los microservicios.
+6. Ejecuta dentro de VsCode con `Run-dockers.bat'`.
+7. Abre el emulador de Android Studio o conecta tu dispositivo.
+8. Ejecuta el 'Run app' de Android Studio.
 
 Desde la terminal:
 
