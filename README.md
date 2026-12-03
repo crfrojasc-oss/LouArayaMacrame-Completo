@@ -1,10 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35682496/README.md)
-# LouArayaMacrame
-
-Proyecto móvil de Lou Araya Macramé compuesto por una aplicación Android y una arquitectura de microservicios.
-
-## Integrantes
-
 - Cristobal Rojas
 - Jeanfrank Guerrero
 - Vicente Izaga
@@ -148,4 +141,5 @@ cd C:\LouArayaMacrame-Completo-main\LouArayaMacrame
 
 ## APK firmado y keystore
 <img width="1917" height="1018" alt="Captura de pantalla 2026-12-03 082041" src="https://github.com/user-attachments/assets/df0ccd71-6f05-48f1-a4ae-3b5d8884124f" />
+<img width="657" height="757" alt="Captura de pantalla 2026-12-03 095902" src="https://github.com/user-attachments/assets/5df27abc-2cef-4f2a-a9a8-a044d1bf018e" />
 
