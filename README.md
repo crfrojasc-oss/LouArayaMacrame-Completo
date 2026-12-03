@@ -1,4 +1,3 @@
-<img width="1917" height="1018" alt="Captura de pantalla 2026-12-03 082041" src="https://github.com/user-attachments/assets/81e821f7-bd7e-42e3-aaf5-88da9827d0c2" />
 [README.md](https://github.com/user-attachments/files/35682496/README.md)
 # LouArayaMacrame
 
