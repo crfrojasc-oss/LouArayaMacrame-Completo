@@ -1,3 +1,4 @@
+<img width="1917" height="1018" alt="Captura de pantalla 2026-12-03 082041" src="https://github.com/user-attachments/assets/81e821f7-bd7e-42e3-aaf5-88da9827d0c2" />
 [README.md](https://github.com/user-attachments/files/35682496/README.md)
 # LouArayaMacrame
 
@@ -147,22 +148,5 @@ cd C:\LouArayaMacrame-Completo-main\LouArayaMacrame
 ```
 
 ## APK firmado y keystore
+<img width="1917" height="1018" alt="Captura de pantalla 2026-12-03 082041" src="https://github.com/user-attachments/assets/df0ccd71-6f05-48f1-a4ae-3b5d8884124f" />
 
-Artefactos disponibles:
-
-- APK firmado: `LouArayaMacrame/app/release/app-release.apk`
-- Android App Bundle firmado: `LouArayaMacrame/app/release/app-release.aab`
-- Keystore: `Apk Firmada/LouArayaMacrameKey`
-
-El nombre `LouArayaMacrameKey` no incluye extensión en el proyecto actual, aunque corresponde al archivo usado para firmar la versión release. El APK es la versión `1.0`, application ID `com.example.louarayamacrame`, version code `1` y requiere Android API 26 o superior.
-
-| Artefacto | Tamaño | SHA-256 |
-|---|---:|---|
-| `app-release.apk` | 25.738.032 bytes | `077B0CEA04CF88D5121720EC4965165C875787E07140930D3267D5BDE4AF77E0` |
-| `LouArayaMacrameKey` | 2.564 bytes | `729CB22A7461CECADD6A42ACFFDEB8CD9AC8CC2B5F3AC7DF00CFD1FDCBDCC39C` |
-
-Captura/instalación del APK:
-
-```powershell
-C:\Android\Sdk\platform-tools\adb.exe install -r C:\LouArayaMacrame-Completo-main\LouArayaMacrame\app\release\app-release.apk
-```
